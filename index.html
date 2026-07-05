@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FAFAF8" />
+<title>Gnista V5 · Leanare</title>
+<style>
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --sub:#F4F4F1;
+  --ink:#1A1A18; --muted:#6E6E68; --faint:#D8D8D2; --line:rgba(30,30,25,.08);
+  --accent:#FF9500; --accent2:#FF7A00; --accent-soft:rgba(255,149,0,.12);
+  --green:#2FAE68; --green-soft:rgba(47,174,104,.12);
+  --red:#E5484D; --red-soft:rgba(229,72,77,.12);
+  --blue:#3478F6; --blue-soft:rgba(52,120,246,.12);
+  --gold:#B8860B; --gold-soft:rgba(184,134,11,.12);
+  --shadow:0 1px 2px rgba(20,20,15,.05),0 4px 10px rgba(20,20,15,.05);
+  --glass:rgba(255,255,255,.62); --glass-hi:inset 0 1px 0 rgba(255,255,255,.7);
+  --r-sm:14px; --r-md:20px; --r-lg:26px;
+  --t-fast:.15s ease;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Inter,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16130F; --card:#211C17; --sub:#2C2621;
+    --ink:#F4F0EA; --muted:#9C968C; --faint:#453E36; --line:rgba(255,248,240,.09);
+    --accent:#FFB340; --accent2:#FF9500; --accent-soft:rgba(255,179,64,.16);
+    --green:#3FCE7C; --green-soft:rgba(63,206,124,.13);
+    --red:#F0565B; --red-soft:rgba(240,86,91,.13);
+    --blue:#6EA2FF; --blue-soft:rgba(110,162,255,.14);
+    --gold:#E8B93A; --gold-soft:rgba(232,185,58,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.3);
+    --glass:rgba(40,34,27,.66); --glass-hi:inset 0 1px 0 rgba(255,248,240,.09);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+html{
+  background:
+    radial-gradient(1100px 700px at 15% -8%, rgba(255,149,0,.10), transparent 60%),
+    radial-gradient(900px 650px at 105% 5%, rgba(52,120,246,.07), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  html{
+    background:
+      radial-gradient(1100px 700px at 15% -8%, rgba(255,179,64,.16), transparent 60%),
+      radial-gradient(900px 650px at 105% 5%, rgba(110,162,255,.11), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit}
+button{border:0;background:none;color:inherit;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:12px 16px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 14px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1.6px;font-size:17px}
+.courseTag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--muted);background:var(--sub);padding:3px 9px;border-radius:999px;margin:5px 0 0 28px;transition:transform var(--t-fast)}
+.courseTag svg{width:10px;height:10px}
+.pickerBody{flex:1;overflow:auto;padding:8px 18px 18px;scroll-snap-type:y mandatory}
+.searchBody{flex:1;overflow:auto;padding:8px 18px 18px}
+.searchResult{display:block;width:100%;text-align:left}
+.courseRow{width:100%;text-align:left;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r-md);padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;scroll-snap-align:center;transition:transform var(--t-fast)}
+.courseRow:active{transform:scale(.97)}
+.courseRow.active{box-shadow:var(--shadow), inset 0 0 0 2px var(--accent);color:var(--accent)}
+.logo{width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:13px}
+.iconbtn{width:36px;height:36px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;font-size:18px;transition:background var(--t-fast)}
+.hero{background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 15px 14px}
+.heroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.todayNum{font-size:48px;font-weight:800;letter-spacing:-1.6px;line-height:.95;display:inline-block;animation:popIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+.todayLabel{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px}
+.pillRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:var(--sub);padding:6px 10px;font-size:12px;font-weight:700;color:var(--muted)}
+.pill svg{flex:none}
+.pill.good{background:var(--green-soft);color:var(--green)}
+.pill.hot{background:var(--sub);color:var(--muted)}
+.pill.blue{background:var(--sub);color:var(--muted)}
+.ring{width:104px;height:104px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring svg.ringHit{animation:ringPulse .6s ease}
+@keyframes ringPulse{0%{transform:rotate(-90deg) scale(1)}30%{transform:rotate(-90deg) scale(1.08)}100%{transform:rotate(-90deg) scale(1)}}
+.ringMid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ringMid b{font-size:20px;display:inline-block;animation:popIn .3s cubic-bezier(.34,1.56,.64,1)}
+.levelDesc{font-size:12px;color:var(--muted);font-style:italic;margin-top:8px}
+.weekRow{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.weekDot{width:28px;height:28px;border-radius:50%;background:var(--sub);color:var(--muted);font-size:11px;font-weight:800;display:grid;place-items:center;transition:background var(--t-fast),color var(--t-fast)}
+.weekDot.active{background:var(--accent-soft);color:var(--accent)}
+.weekDot.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.plan{margin-top:12px}
+.plan h2{font-size:15px;font-weight:800;margin-bottom:8px}
+.planGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.planCell{background:var(--sub);border-radius:var(--r-sm);padding:11px 10px}
+.planCell b{display:block;font-size:20px;line-height:1}
+.planCell span{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:4px}
+.ctas{display:grid;gap:8px;margin:14px 0}
+.cta{width:100%;border-radius:999px;padding:15px 22px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 10px rgba(255,149,0,.18);font-weight:800;font-size:16px;text-align:left;display:flex;justify-content:space-between;align-items:center;transition:transform var(--t-fast)}
+.cta small{display:block;font-size:12px;opacity:.86;font-weight:700;margin-top:2px}
+.cta svg,.setBtn svg{vertical-align:-4px;margin-right:6px;flex:none}
+.cta.secondary{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);color:var(--ink);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line)}
+.cta.review{background:var(--blue-soft);color:var(--blue);box-shadow:none}
+.sectionTitle{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:750;margin:20px 2px 8px}
+.card{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;margin-bottom:8px;transition:transform var(--t-fast)}
+.setBtn{width:100%;text-align:left;display:flex;align-items:center;gap:12px}
+.setIcon{width:40px;height:40px;border-radius:999px;background:var(--sub);display:grid;place-items:center;color:var(--ink);font-size:19px;flex:none}
+.setIcon.gold{background:var(--sub);color:var(--ink)}
+.setTx{flex:1;min-width:0}
+.setTx b{display:block;font-size:16px}
+.setTx span{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:700}
+.bar{height:5px;background:var(--sub);border-radius:10px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.badge{font-size:12px;font-weight:800;color:var(--muted)}
+.tabs{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--line);box-shadow:var(--shadow),var(--glass-hi);border-radius:999px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;z-index:20}
+.tab{border-radius:999px;padding:9px 5px;color:var(--muted);font-size:11px;font-weight:750;text-align:center;transition:background var(--t-fast),color var(--t-fast),transform var(--t-fast)}
+.tab b{display:flex;justify-content:center;align-items:center;margin-bottom:3px}
+.tab b svg{width:20px;height:20px}
+.tab.active{background:var(--accent-soft);color:var(--accent)}
+.empty{width:100%;background:var(--sub);border-radius:var(--r-md);padding:24px 18px;text-align:center;color:var(--muted);font-weight:700;line-height:1.4}
+.emptyIcon{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;margin:0 auto 10px;color:var(--muted)}
+.emptyCta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;transition:transform var(--t-fast)}
+.emptyCta:active{transform:scale(.96)}
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);max-width:480px;margin:0 auto;transform:translateY(100%);transition:.32s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column}
+.sheet.open{transform:translateY(0)}
+.sheetTop{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px}
+.close{width:34px;height:34px;border-radius:999px;background:var(--sub);font-size:19px}
+.progress{position:relative;height:6px;background:var(--sub);border-radius:10px;overflow:hidden;flex:1}
+.progress::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--card);opacity:.8;z-index:1}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:var(--t-fast)}
+.count{font-size:13px;font-weight:800;color:var(--muted);min-width:42px;text-align:right}
+.qBody{flex:1;overflow:auto;padding:8px 18px 18px}
+.qTag{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:800;margin:8px 2px 10px}
+.qText{font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.2px;margin:0 2px 20px}
+.opt{width:100%;text-align:left;background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:600;line-height:1.35;transition:box-shadow var(--t-fast),transform var(--t-fast)}
+.key{width:26px;height:26px;border-radius:999px;background:var(--sub);display:grid;place-items:center;color:var(--muted);font-weight:800;flex:none;font-size:13px}
+.opt.correct{box-shadow:var(--shadow), inset 0 0 0 2px var(--green);animation:correctPop .35s cubic-bezier(.34,1.56,.64,1)}
+.opt.correct .key{background:var(--green);color:#fff}
+.opt.wrong{box-shadow:var(--shadow), inset 0 0 0 2px var(--red);animation:wrongShake .3s ease}
+.opt.wrong .key{background:var(--red);color:#fff}
+.opt.dim{opacity:.45}
+@keyframes correctPop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.qCard{animation:qCardIn .28s ease}
+@keyframes qCardIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+.explain{display:none;background:var(--sub);border-radius:var(--r-md);padding:4px 14px;line-height:1.48;font-size:14px;margin-top:10px}
+.explain.show{display:block}
+.explainRow{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.explainRow:last-child{border-bottom:none}
+.explainRow b{color:var(--muted);margin-right:6px}
+.explainRow.ok{color:var(--ink)}
+.explainRow.ok b{color:var(--green)}
+.footer{padding:10px 18px calc(16px + env(safe-area-inset-bottom))}
+.btn{width:100%;border-radius:999px;padding:15px;background:var(--accent);color:#fff;font-weight:800;font-size:16px}
+.btn.ghost{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);color:var(--ink);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);margin-top:8px;transition:transform var(--t-fast)}
+.conf{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.conf span{font-size:13px;font-weight:700;color:var(--muted);margin-right:auto}
+.chip{background:var(--sub);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;transition:background var(--t-fast),color var(--t-fast)}
+.chip.sel{background:var(--accent);color:#fff}
+.result{text-align:center;background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 18px;margin-top:8px}
+.result .emoji{font-size:44px}
+.result h2{font-size:21px;font-weight:800;margin:12px 0 4px}
+.result .big{font-size:44px;color:var(--accent);font-weight:850;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.result p{color:var(--muted);font-weight:700;line-height:1.45;margin-top:6px}
+.result>*{animation:resultIn .4s ease both}
+@keyframes resultIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+.confettiWrap{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:95}
+.confetti{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;opacity:.9;animation-name:confettiFall;animation-timing-function:ease-in;animation-fill-mode:forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(var(--rot));opacity:1}100%{transform:translateY(640px) rotate(calc(var(--rot) + 220deg));opacity:0}}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px}
+.stat b{font-size:24px}
+.stat span{display:block;color:var(--muted);font-size:12px;font-weight:750;margin-top:3px}
+.tagList{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border-radius:999px;background:var(--sub);padding:7px 10px;font-size:12px;font-weight:750;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--glass);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--shadow),var(--glass-hi);border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-size:14px;font-weight:750;z-index:90;transition:var(--t-fast)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+input[type=date],input[type=search],input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--sub);color:var(--ink);border-radius:var(--r-sm);padding:13px;margin-top:10px}
+textarea{height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.cta:active,.card:active,.opt:active,.btn:active,.tab:active,.chip:active,.iconbtn:active,.close:active{transform:scale(.97)}
+.setIcon svg{width:20px;height:20px}
+.heatRow{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.heatCell{aspect-ratio:1;border-radius:5px;background:var(--sub)}
+.heatCell[data-level="1"]{background:var(--accent-soft)}
+.heatCell[data-level="2"]{background:color-mix(in srgb, var(--accent) 45%, var(--sub))}
+.heatCell[data-level="3"]{background:color-mix(in srgb, var(--accent) 70%, var(--sub))}
+.heatCell[data-level="4"]{background:var(--accent)}
+.sheet.focus .progress,.sheet.focus .count{display:none}
+.iconbtn.active{background:var(--accent-soft);color:var(--accent)}
+body.reduce *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-view="home"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.7 3 3.4 4.8 3.4 8.6a3.4 3.4 0 1 1-6.8 0c0-1 .3-1.8.8-2.4-.1 1 .3 1.8 1 1.8.9 0 1.2-1 .6-2C10 6.6 11 4 12 2Z" fill="currentColor"/></svg></b>Hem</button>
+  <button class="tab" data-view="stats"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></b>Statistik</button>
+  <button class="tab" data-view="settings"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></b>Inställningar</button>
+</div>
+
+<div class="sheet" id="quizSheet">
+  <div class="sheetTop">
+    <button class="close" id="closeQuiz">×</button>
+    <div class="progress"><i id="qProgress"></i></div>
+    <div class="count" id="qCount">1/15</div>
+    <button class="iconbtn" id="toggleFocus" title="Fokusläge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+  <div class="qBody" id="qBody"></div>
+  <div class="footer" id="qFooter"></div>
+</div>
+
+<div class="sheet" id="courseSheet">
+  <div class="sheetTop">
+    <button class="close" id="closeCourseSheet">×</button>
+    <div style="flex:1;font-weight:800;font-size:16px">Välj kurs</div>
+  </div>
+  <div class="pickerBody" id="courseList"></div>
+</div>
+
+<div class="sheet" id="searchSheet">
+  <div class="sheetTop">
+    <button class="close" id="closeSearchSheet">×</button>
+    <div style="flex:1;font-weight:800;font-size:16px">Sök frågor</div>
+  </div>
+  <div style="padding:0 18px">
+    <input type="search" id="searchInput" placeholder="Sök på fråga, svar eller tagg…" autocomplete="off">
+  </div>
+  <div class="searchBody" id="searchResults"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/*
+  Gnista V2
+  -------------------------------------------------------
+  Viktiga förbättringar jämfört med första versionen:
+  1. Varje fråga har stabilt id.
+  2. Lokal datumfunktion i stället för UTC-baserad ISO.
+  3. Per-fråga mastery, attempts, due date och confidence.
+  4. Smart Dagens pass: repetition + fokus + nya frågor.
+  5. Tentaplan: kvarvarande frågor / dagar kvar / dagligt mål.
+  6. Separat dagssvit, gnistor och XP.
+  7. Statistik med fokusområden och starka taggar.
+  8. Export/import behåller V2-strukturen.
+*/
+
+const CONFIG = {
+  dailyGoal: 30,
+  defaultQuizSize: 15,
+  xpPerLevel: 50,
+  storageKey: "gnista_v2_state"
+};
+
+const LEVELS = [
+  "Novis",
+  "Omedveten inkompetens",
+  "Medveten inkompetens",
+  "Medveten kompetens",
+  "Omedveten process",
+  "Automatiserad",
+  "Mästare"
+];
+
+const LEVEL_DESC = [
+  "Har precis börjat.",
+  "Vet inte ens vad man inte kan.",
+  "Börjar se vad man faktiskt inte kan.",
+  "Vet vad man gör, men det tar fokus.",
+  "Svarar rätt utan att riktigt veta varför.",
+  "Går på rutin – snabbt och säkert.",
+  "Behärskar det mesta i sömnen."
+];
+
+let COURSE = {
+  code: "PSPR06",
+  sections: [
+    {
+      title: "Quizbanker",
+      sets: [
+        { id: "athena", label: "Athena quizzes", icon: "layers" },
+        { id: "lecture", label: "Lecture quizzes", icon: "headphones" }
+      ]
+    },
+    {
+      title: "Gamla tentor",
+      sets: [
+        { id: "gold", label: "Guldfrågorna: Klassens svåraste", icon: "gem", gold: true },
+        { id: "ht24", label: "HT24 omtenta", icon: "file" },
+        { id: "vt24", label: "VT24 tenta", icon: "file" }
+      ]
+    }
+  ]
+};
+
+const ICON_PATHS = {
+  flame: '<path d="M12 2c.7 3 3.4 4.8 3.4 8.6a3.4 3.4 0 1 1-6.8 0c0-1 .3-1.8.8-2.4-.1 1 .3 1.8 1 1.8.9 0 1.2-1 .6-2C10 6.6 11 4 12 2Z" fill="currentColor"/>',
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  bars: '<path d="M4 20V10M12 20V4M20 20v-7"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  file: '<path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>',
+  headphones: '<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',
+  gem: '<path d="M6 8h12l-2.5-4h-7L6 8Z"/><path d="M4 8h16l-8 12L4 8Z"/>',
+  layers: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/>',
+  sparkle: '<path d="M12 2c.6 4 3.4 6.8 8 7.4-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-7.4Z" fill="currentColor"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  undo: '<path d="M4 12a8 8 0 1 0 3-6.3M4 4v5h5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'
+};
+
+function icon(name, size = 20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[name] || ""}</svg>`;
+}
+
+// Optional hand-authored overrides for the pre-quiz briefing (see
+// buildBriefing/pickSafeFact below). Not required for new tags — those
+// fall back to an auto-picked fact from the question bank — but a note
+// here reads better than an auto-picked one, so it's worth adding for
+// tags you care about. Written as independent statements (not
+// "Rätt: ..."-svar på en specifik fråga) so they read as course
+// knowledge, not a quiz answer.
+const TAG_NOTES = {
+  "minne": "Minnessystem skiljer sig i varaktighet och sårbarhet: arbetsminnet håller information kort utan repetition, episodiska minnen är ofta sårbara vid tidig hjärnskada, och oavslutade uppgifter tenderar att stanna kvar i minnet längre än avslutade.",
+  "arbetsminne": "Arbetsminnet håller aktiv information i cirka 15–30 sekunder om den inte repeteras; repetition och chunking förlänger hur länge informationen är tillgänglig.",
+  "kognition": "Kognitiva processer som arbetsminne och bekräftelsebias formar hur vi håller kvar och tolkar information.",
+  "inlärning": "Klassisk betingning kopplar ett neutralt stimulus till en respons, medan operant betingning handlar om hur förstärkning och bestraffning formar beteenden.",
+  "betingning": "Klassisk betingning innebär att ett neutralt stimulus kopplas till en respons genom upprepad association.",
+  "operant betingning": "Operant betingning handlar om hur förstärkning och bestraffning påverkar sannolikheten för ett beteende.",
+  "bias": "Bekräftelsebias innebär att vi söker, tolkar och minns information på sätt som bekräftar det vi redan tror.",
+  "hjärna": "Occipitalloben, längst bak i hjärnan, innehåller den primära synbarken; amygdala är central för hotdetektion och emotionell bearbetning.",
+  "neuro": "Dopamin är centralt i hjärnans belöningssystem och kopplas till motivation, förväntan och förstärkning av beteenden.",
+  "belöning": "Belöningssystemet drivs till stor del av dopamin, som kopplas till motivation, förväntan och förstärkning.",
+  "emotion": "Amygdala är särskilt viktig för hotdetektion, emotionell värdering och emotionellt minne.",
+  "perception": "Occipitalloben ligger längst bak i hjärnan och innehåller den primära synbarken, central för visuell perception.",
+  "personlighet": "Big Five-modellen beskriver personlighet utifrån fem drag; intelligens räknas inte som ett personlighetsdrag i modellen.",
+  "big five": "Big Five mäter personlighetsdrag, inte kognitiv förmåga – intelligens ingår inte i modellen.",
+  "socialpsykologi": "Vi tenderar att förklara andras beteende med deras personlighet snarare än med situationen de befinner sig i.",
+  "klinisk psykologi": "Vid tillstånd som Alzheimers sjukdom drabbas ofta episodiska minnen tidigt, eftersom hippocampus och närliggande områden påverkas tidigt i förloppet.",
+  "metod": "Reliabilitet handlar om ett mätinstruments stabilitet över tid, medan den oberoende variabeln är det forskaren manipulerar i ett experiment; dubbelblind design och korrelationsmått är centrala verktyg för att tolka resultat korrekt.",
+  "test": "Reliabilitet handlar om ett mätinstruments stabilitet och konsistens över tid och upprepade mätningar.",
+  "experiment": "I ett experiment manipulerar forskaren den oberoende variabeln för att se dess effekt på den beroende variabeln; dubbelblind design minskar både placeboeffekter och försöksledarens omedvetna påverkan.",
+  "statistik": "En korrelation på r = 0 innebär inget linjärt samband mellan variablerna, men utesluter inte ett icke-linjärt samband."
+};
+
+let QUESTIONS = [
+  {
+    id: "athena_memory_001",
+    setId: "athena",
+    tags: ["minne", "kognition", "arbetsminne"],
+    q: "Vilket minne håller information i cirka 15–30 sekunder utan repetition?",
+    a: ["Sensoriskt minne", "Arbetsminne", "Långtidsminne", "Procedurminne"],
+    c: 1,
+    why: [
+      "Håller sinnesintryck bara i bråkdelar av en sekund upp till några sekunder, inte 15–30 sekunder.",
+      "Rätt: håller aktiv information i cirka 15–30 sekunder utan repetition. Repetition och chunking kan förlänga användbarheten.",
+      "Kan lagra information från minuter till hela livet, alltså inte begränsat till 15–30 sekunder.",
+      "Handlar om inlärda färdigheter och rörelser, inte tidsbegränsad lagring av information."
+    ]
+  },
+  {
+    id: "athena_learning_001",
+    setId: "athena",
+    tags: ["inlärning", "betingning"],
+    q: "Klassisk betingning förknippas främst med:",
+    a: ["Skinner", "Pavlov", "Bandura", "Piaget"],
+    c: 1,
+    why: [
+      "Förknippas med operant betingning (konsekvenser av beteende), inte klassisk betingning.",
+      "Rätt: visade hur ett neutralt stimulus kunde kopplas till en respons genom upprepad association.",
+      "Förknippas med social inlärningsteori och modellinlärning, inte klassisk betingning.",
+      "Förknippas med kognitiv utvecklingsteori hos barn, inte betingning."
+    ]
+  },
+  {
+    id: "athena_bias_001",
+    setId: "athena",
+    tags: ["bias", "kognition"],
+    q: "Vad kallas tendensen att söka information som bekräftar det man redan tror?",
+    a: ["Ankringseffekt", "Bekräftelsebias", "Halo-effekt", "Dunning-Kruger-effekten"],
+    c: 1,
+    why: [
+      "Handlar om att den första informationen man får påverkar efterföljande bedömningar, inte selektivt sökande av bekräftande info.",
+      "Rätt: innebär att vi söker, tolkar och minns information på sätt som bekräftar tidigare uppfattningar.",
+      "Handlar om att ett positivt drag färgar helhetsintrycket av en person, inte informationssökning.",
+      "Handlar om att lågpresterande personer överskattar sin förmåga, inte selektiv informationssökning."
+    ]
+  },
+  {
+    id: "athena_brain_001",
+    setId: "athena",
+    tags: ["hjärna", "emotion"],
+    q: "Amygdala är starkast kopplad till:",
+    a: ["Språk", "Rädsla och emotion", "Finmotorik", "Balans"],
+    c: 1,
+    why: [
+      "Språk styrs främst av Brocas och Wernickes area, inte amygdala.",
+      "Rätt: amygdala är särskilt viktig för hotdetektion, emotionell värdering och emotionellt minne.",
+      "Finmotorik styrs av motorbarken och lillhjärnan, inte amygdala.",
+      "Balans regleras av lillhjärnan och vestibularsystemet, inte amygdala."
+    ]
+  },
+  {
+    id: "athena_personality_001",
+    setId: "athena",
+    tags: ["personlighet", "big five"],
+    q: "Vilket är inte ett av Big Five-dragen?",
+    a: ["Öppenhet", "Utåtvändhet", "Intelligens", "Neuroticism"],
+    c: 2,
+    why: [
+      "Öppenhet är ett av de fem dragen, alltså fel svar på frågan om vad som INTE ingår.",
+      "Utåtvändhet (extraversion) är ett av de fem dragen, alltså fel svar.",
+      "Rätt: intelligens ingår inte i Big Five – modellen mäter personlighetsdrag, inte kognitiv förmåga.",
+      "Neuroticism är ett av de fem dragen, alltså fel svar."
+    ]
+  },
+  {
+    id: "lecture_brain_001",
+    setId: "lecture",
+    tags: ["hjärna", "perception"],
+    q: "Vilken lob bearbetar synintryck?",
+    a: ["Frontalloben", "Parietalloben", "Occipitalloben", "Temporalloben"],
+    c: 2,
+    why: [
+      "Frontalloben ansvarar för planering, impulskontroll och beslutsfattande, inte synbearbetning.",
+      "Parietalloben bearbetar rumsuppfattning och beröring, inte primärt syn.",
+      "Rätt: occipitalloben ligger längst bak i hjärnan och innehåller den primära synbarken.",
+      "Temporalloben bearbetar hörsel och minne, inte primärt syn."
+    ]
+  },
+  {
+    id: "lecture_learning_001",
+    setId: "lecture",
+    tags: ["inlärning", "operant betingning"],
+    q: "Operant betingning bygger på:",
+    a: ["Association mellan stimuli", "Konsekvenser av beteende", "Modellinlärning", "Mognad"],
+    c: 1,
+    why: [
+      "Beskriver klassisk betingning, inte operant.",
+      "Rätt: operant betingning handlar om hur förstärkning och bestraffning påverkar beteenden.",
+      "Beskriver Banduras sociala inlärningsteori, inte operant betingning.",
+      "Handlar om biologisk utveckling över tid, inte inlärning genom konsekvenser."
+    ]
+  },
+  {
+    id: "lecture_methods_001",
+    setId: "lecture",
+    tags: ["metod", "test"],
+    q: "Vad mäter reliabilitet i ett test?",
+    a: ["Att det mäter rätt sak", "Att resultatet är stabilt", "Att det är billigt", "Att det är svårt"],
+    c: 1,
+    why: [
+      "Det är definitionen av validitet, inte reliabilitet.",
+      "Rätt: reliabilitet handlar om stabilitet och konsistens över tid och mätningar.",
+      "Kostnad är en praktisk faktor och säger inget om mätningens stabilitet.",
+      "Svårighetsgrad säger inget om mätningens stabilitet eller precision."
+    ]
+  },
+  {
+    id: "lecture_neuro_001",
+    setId: "lecture",
+    tags: ["neuro", "belöning"],
+    q: "Vilken neurotransmittor kopplas ofta till belöning och motivation?",
+    a: ["GABA", "Dopamin", "Acetylkolin", "Glutamat"],
+    c: 1,
+    why: [
+      "GABA är hjärnans huvudsakliga hämmande transmittor, kopplas inte primärt till belöning.",
+      "Rätt: dopamin är centralt i hjärnans belöningssystem och kopplas till motivation, förväntan och förstärkning.",
+      "Acetylkolin är viktig för muskelkontroll och uppmärksamhet, inte primärt belöning.",
+      "Glutamat är hjärnans huvudsakliga exciterande transmittor, kopplas mer till inlärning och minne än belöning specifikt."
+    ]
+  },
+  {
+    id: "lecture_methods_002",
+    setId: "lecture",
+    tags: ["metod", "experiment"],
+    q: "Vad är en oberoende variabel?",
+    a: ["Det man mäter", "Det man manipulerar", "En felkälla", "Ett medelvärde"],
+    c: 1,
+    why: [
+      "Det är definitionen av den beroende variabeln, inte den oberoende.",
+      "Rätt: den oberoende variabeln manipuleras av forskaren för att se dess effekt på den beroende variabeln.",
+      "En felkälla eller störfaktor är ett annat begrepp, inte samma som oberoende variabel.",
+      "Ett medelvärde är ett statistiskt mått, inte en variabeltyp i experimentdesign."
+    ]
+  },
+  {
+    id: "exam_methods_001",
+    setId: "ht24",
+    tags: ["metod", "experiment"],
+    q: "En dubbelblind studie innebär att:",
+    a: ["Två grupper testas", "Varken deltagare eller försöksledare vet gruppindelning", "Testet görs två gånger", "Man mäter två variabler"],
+    c: 1,
+    why: [
+      "Beskriver en grundläggande experimentdesign med grupper, men säger inget specifikt om blindhet.",
+      "Rätt: det är definitionen av dubbelblind design, vilket minskar både placeboeffekter och försöksledarens omedvetna påverkan.",
+      "Beskriver test-retest-reliabilitet, inte dubbelblindhet.",
+      "Handlar om studiens variabler, inte om blindning av deltagare och försöksledare."
+    ]
+  },
+  {
+    id: "exam_memory_001",
+    setId: "vt24",
+    tags: ["minne", "klinisk psykologi"],
+    q: "Vilket minne skadas typiskt tidigt vid Alzheimers sjukdom?",
+    a: ["Procedurminnet", "Episodiskt minne", "Motoriska färdigheter", "Sensoriskt minne"],
+    c: 1,
+    why: [
+      "Procedurminnet brukar vara relativt bevarat länge vid Alzheimers.",
+      "Rätt: episodiska minnen drabbas ofta tidigt eftersom hippocampus och närliggande områden påverkas tidigt i sjukdomen.",
+      "Motoriska färdigheter påverkas vanligen senare i sjukdomsförloppet, inte tidigt.",
+      "Sensoriskt minne är en mycket kortvarig minnesform, inte typiskt kopplad till tidiga Alzheimer-symtom."
+    ]
+  },
+  {
+    id: "exam_stats_001",
+    setId: "ht24",
+    tags: ["statistik", "metod"],
+    q: "Korrelation på 0 betyder:",
+    a: ["Perfekt negativt samband", "Inget linjärt samband", "Orsakssamband", "Perfekt positivt samband"],
+    c: 1,
+    why: [
+      "Det motsvarar r = -1, inte 0.",
+      "Rätt: r = 0 innebär inget linjärt samband mellan variablerna (utesluter dock inte icke-linjära samband).",
+      "Korrelation visar aldrig i sig orsakssamband, oavsett värde på r.",
+      "Det motsvarar r = 1, inte 0."
+    ]
+  },
+  {
+    id: "gold_memory_001",
+    setId: "gold",
+    tags: ["minne", "svår"],
+    q: "Vilket fenomen förklarar att vi ofta minns oavslutade uppgifter bättre?",
+    a: ["Von Restorff-effekten", "Zeigarnik-effekten", "Primacy-effekten", "Flashbulb-minne"],
+    c: 1,
+    why: [
+      "Handlar om att det som sticker ut eller avviker minns bättre, inte om ofullständighet.",
+      "Rätt: beskriver hur oavslutade eller avbrutna uppgifter tenderar att stanna kvar i minnet.",
+      "Handlar om att det som presenteras först minns bättre, inte om ofullständiga uppgifter.",
+      "Gäller starkt känsloladdade, detaljerade minnen av specifika händelser, inte ofullständighet."
+    ]
+  },
+  {
+    id: "gold_social_001",
+    setId: "gold",
+    tags: ["socialpsykologi", "svår"],
+    q: "Fundamentalt attributionsfel innebär att vi ofta:",
+    a: ["Överskattar situationen hos oss själva", "Överskattar personliga egenskaper hos andra", "Underskattar egen förmåga", "Missminns händelser"],
+    c: 1,
+    why: [
+      "Ligger nära self-serving bias för vårt EGET beteende, men frågan gäller hur vi bedömer ANDRA.",
+      "Rätt: vi tenderar att förklara andras beteende med personlighet snarare än situationella faktorer.",
+      "Är inte vad fundamentalt attributionsfel handlar om.",
+      "Handlar om minnesfel, inte om attributionsprocesser."
+    ]
+  }
+];
+
+const COURSES = [
+  { id: "pspr06", code: COURSE.code, sections: COURSE.sections, questions: QUESTIONS }
+];
+
+const Store = (() => {
+  let mem = {};
+  let ok = false;
+  try {
+    localStorage.setItem("__gnista_test", "1");
+    localStorage.removeItem("__gnista_test");
+    ok = true;
+  } catch(e) {}
+  return {
+    get(key, fallback) {
+      try {
+        const raw = ok ? localStorage.getItem(key) : mem[key];
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch(e) {
+        return fallback;
+      }
+    },
+    set(key, val) {
+      const raw = JSON.stringify(val);
+      if (ok) localStorage.setItem(key, raw);
+      else mem[key] = raw;
+    }
+  };
+})();
+
+function localDateKey(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function addDays(dateKey, days) {
+  const d = new Date(`${dateKey}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return localDateKey(d);
+}
+
+function daysBetween(a, b) {
+  const da = new Date(`${a}T12:00:00`);
+  const db = new Date(`${b}T12:00:00`);
+  return Math.round((db - da) / 86400000);
+}
+
+function defaultState() {
+  const today = localDateKey();
+  return {
+    version: 2,
+    name: "",
+    createdAt: today,
+    lastOpen: today,
+    daily: { date: today, correct: 0, answered: 0, sparks: 0 },
+    streakDays: 0,
+    xp: 0,
+    examDate: null,
+    reduceMotion: false,
+    focusMode: false,
+    history: {},
+    questions: {},
+    sessions: [],
+    activeCourseId: COURSES[0].id
+  };
+}
+
+let S = migrate(Store.get(CONFIG.storageKey, null));
+
+function migrate(raw) {
+  const fresh = defaultState();
+  if (!raw || typeof raw !== "object") return fresh;
+  const merged = { ...fresh, ...raw };
+  merged.daily = { ...fresh.daily, ...(raw.daily || {}) };
+  merged.questions = raw.questions || {};
+  merged.history = raw.history || {};
+  merged.sessions = raw.sessions || [];
+  if (typeof merged.streakDays !== "number") merged.streakDays = 0;
+  if (typeof merged.xp !== "number") merged.xp = 0;
+  if (!COURSES.some(c => c.id === merged.activeCourseId)) merged.activeCourseId = COURSES[0].id;
+  return merged;
+}
+
+function save() {
+  Store.set(CONFIG.storageKey, S);
+}
+
+function activeCourseObj() {
+  return COURSES.find(c => c.id === S.activeCourseId) || COURSES[0];
+}
+
+function applyActiveCourse() {
+  const c = activeCourseObj();
+  COURSE = { code: c.code, sections: c.sections };
+  QUESTIONS = c.questions;
+}
+
+function setActiveCourse(id) {
+  if (id === S.activeCourseId) return;
+  S.activeCourseId = id;
+  applyActiveCourse();
+  save();
+  view = "home";
+  render();
+}
+
+applyActiveCourse();
+
+function qState(id) {
+  if (!S.questions[id]) {
+    S.questions[id] = {
+      attempts: 0,
+      correct: 0,
+      wrong: 0,
+      streak: 0,
+      mastery: 0,
+      confidence: "unknown",
+      lastSeen: null,
+      due: localDateKey(),
+      cleared: false
+    };
+  }
+  return S.questions[id];
+}
+
+function rollover() {
+  const today = localDateKey();
+  if (S.daily.date === today) return;
+
+  const yesterday = addDays(today, -1);
+  const wasActiveYesterday = Boolean(S.history[yesterday]?.answered);
+  const wasActiveOldDaily = Boolean(S.daily.answered);
+
+  if (wasActiveOldDaily) {
+    S.history[S.daily.date] = {
+      ...(S.history[S.daily.date] || {}),
+      answered: S.daily.answered,
+      correct: S.daily.correct,
+      sparks: S.daily.sparks
+    };
+  }
+
+  if (wasActiveYesterday) S.streakDays += 1;
+  else S.streakDays = 0;
+
+  S.daily = { date: today, correct: 0, answered: 0, sparks: 0 };
+  S.lastOpen = today;
+  save();
+}
+
+function allSets() {
+  return COURSE.sections.flatMap(s => s.sets);
+}
+
+function setById(id) {
+  return allSets().find(s => s.id === id);
+}
+
+function questionsForSet(setId) {
+  return QUESTIONS.filter(q => q.setId === setId);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function level() {
+  return Math.min(LEVELS.length - 1, Math.floor(S.xp / CONFIG.xpPerLevel));
+}
+
+function isCleared(id) {
+  const st = qState(id);
+  return st.correct >= 2 && st.confidence === "sure" && st.mastery >= 0.72;
+}
+
+function dueQuestions() {
+  const today = localDateKey();
+  return QUESTIONS.filter(q => {
+    const st = qState(q.id);
+    return st.attempts > 0 && st.due <= today && !isCleared(q.id);
+  });
+}
+
+function weakQuestions() {
+  return QUESTIONS
+    .filter(q => {
+      const st = qState(q.id);
+      return st.attempts > 0 && (!isCleared(q.id)) && (st.mastery < 0.55 || st.wrong > 0 || st.confidence === "guess");
+    })
+    .sort((a, b) => qState(a.id).mastery - qState(b.id).mastery);
+}
+
+function newQuestions() {
+  return QUESTIONS.filter(q => qState(q.id).attempts === 0);
+}
+
+function smartDailyQuestions(n = CONFIG.defaultQuizSize) {
+  const due = dueQuestions();
+  const weak = weakQuestions().filter(q => !due.some(x => x.id === q.id));
+  const fresh = newQuestions().filter(q => !due.some(x => x.id === q.id) && !weak.some(x => x.id === q.id));
+  const rest = QUESTIONS.filter(q => !due.includes(q) && !weak.includes(q) && !fresh.includes(q) && !isCleared(q.id));
+  const picked = uniqueById([
+    ...shuffle(due).slice(0, Math.ceil(n * 0.45)),
+    ...shuffle(weak).slice(0, Math.ceil(n * 0.35)),
+    ...shuffle(fresh).slice(0, Math.ceil(n * 0.30)),
+    ...shuffle(rest)
+  ]);
+  const filler = QUESTIONS.filter(q => !isCleared(q.id) && !picked.some(x => x.id === q.id));
+  return uniqueById([...picked, ...shuffle(filler)]).slice(0, n);
+}
+
+function uniqueById(arr) {
+  const seen = new Set();
+  return arr.filter(x => {
+    if (seen.has(x.id)) return false;
+    seen.add(x.id);
+    return true;
+  });
+}
+
+function planInfo() {
+  const today = localDateKey();
+  const total = QUESTIONS.length;
+  const cleared = QUESTIONS.filter(q => isCleared(q.id)).length;
+  const remaining = Math.max(0, total - cleared);
+  if (!S.examDate) {
+    return { remaining, days: null, perDay: null, status: "Sätt tentadatum för prognos" };
+  }
+  const days = daysBetween(today, S.examDate);
+  const perDay = days > 0 ? Math.ceil(remaining / days) : remaining;
+  const avg7 = avgCorrect(7);
+  let status = "Sätt igång";
+  if (days < 0) status = "Tentan har passerat";
+  else if (days === 0) status = "Tentan är idag";
+  else if (avg7 >= perDay) status = "Du ligger i fas";
+  else status = `Sikta på ${Math.max(1, perDay - avg7)} fler rätt/dag`;
+  return { remaining, days, perDay, status };
+}
+
+function avgCorrect(n) {
+  const today = localDateKey();
+  let sum = S.daily.correct || 0;
+  for (let i = 1; i < n; i++) {
+    const key = addDays(today, -i);
+    sum += S.history[key]?.correct || 0;
+  }
+  return Math.round(sum / n);
+}
+
+function weekDots() {
+  const labels = ["M", "T", "O", "T", "F", "L", "S"];
+  const today = localDateKey();
+  const dow = new Date(`${today}T12:00:00`).getDay();
+  const monday = addDays(today, -((dow + 6) % 7));
+  return labels.map((label, i) => {
+    const key = addDays(monday, i);
+    const answered = key === today ? S.daily.answered : (S.history[key]?.answered || 0);
+    return { label, active: answered > 0, today: key === today };
+  });
+}
+
+function activityData(days = 14) {
+  const today = localDateKey();
+  const out = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const key = addDays(today, -i);
+    const correct = key === today ? S.daily.correct : (S.history[key]?.correct || 0);
+    out.push({ date: key, correct });
+  }
+  return out;
+}
+
+function setProgress(setId) {
+  const qs = questionsForSet(setId);
+  const cleared = qs.filter(q => isCleared(q.id)).length;
+  return { total: qs.length, cleared, pct: qs.length ? Math.round(cleared / qs.length * 100) : 0 };
+}
+
+function statsByTag() {
+  const map = {};
+  for (const q of QUESTIONS) {
+    const st = qState(q.id);
+    for (const tag of q.tags || []) {
+      if (!map[tag]) map[tag] = { attempts: 0, correct: 0, wrong: 0, masterySum: 0, count: 0 };
+      map[tag].attempts += st.attempts;
+      map[tag].correct += st.correct;
+      map[tag].wrong += st.wrong;
+      map[tag].masterySum += st.mastery;
+      map[tag].count += 1;
+    }
+  }
+  return Object.entries(map).map(([tag, x]) => ({
+    tag,
+    attempts: x.attempts,
+    correct: x.correct,
+    wrong: x.wrong,
+    mastery: x.count ? x.masterySum / x.count : 0
+  }));
+}
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+let view = "home";
+let quiz = null;
+let toastTimer = null;
+
+function animateCount(el, target, suffix = "") {
+  if (!el) return;
+  if (S.reduceMotion) { el.textContent = target + suffix; return; }
+  const start = performance.now();
+  const dur = 700;
+  function step(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function applyFocusClass() {
+  $("#quizSheet").classList.toggle("focus", Boolean(S.focusMode));
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function ringSvg(value, max) {
+  const size = 112, r = 46, c = 2 * Math.PI * r, cx = 56, cy = 56;
+  const frac = Math.min(1, value / max);
+  const hit = value >= max;
+  const strokeColor = hit ? "var(--green)" : "var(--accent)";
+  const milestones = [...new Set([Math.round(max / 6), Math.round(max / 2), max])].filter(m => m > 0);
+  const markers = milestones.map(m => {
+    const f = Math.min(1, m / max);
+    const ang = f * 2 * Math.PI;
+    const mx = (cx + r * Math.cos(ang)).toFixed(2);
+    const my = (cy + r * Math.sin(ang)).toFixed(2);
+    const reached = value >= m;
+    const fillColor = hit ? "var(--green)" : "var(--accent)";
+    return `<g transform="translate(${mx},${my}) rotate(45)"><rect x="-4" y="-4" width="8" height="8" rx="2" fill="${reached ? fillColor : "var(--card)"}" stroke="${reached ? fillColor : "var(--faint)"}" stroke-width="1.4"/></g>`;
+  }).join("");
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="${hit ? "ringHit" : ""}">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--sub)" stroke-width="10"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}"/>
+      ${markers}
+    </svg>
+    <div class="ringMid"><div><b style="${hit ? "color:var(--green)" : ""}">${value}/${max}</b><br><span style="font-size:11px;color:var(--muted);font-weight:800">idag</span></div></div>
+  `;
+}
+
+function render() {
+  rollover();
+  document.body.classList.toggle("reduce", Boolean(S.reduceMotion));
+  $$("#tabs .tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+  if (view === "home") renderHome();
+  if (view === "stats") renderStats();
+  if (view === "settings") renderSettings();
+}
+
+function renderHome() {
+  const p = planInfo();
+  const lvl = level();
+  const dailyLeft = Math.max(0, CONFIG.dailyGoal - S.daily.correct);
+  $("#app").innerHTML = `
+    <div class="top">
+      <div>
+        <div class="brand"><span class="logo">✦</span>GNISTA</div>
+        <button class="courseTag" id="courseTag">${COURSE.code}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <button class="iconbtn" id="openSearch" title="Sök">${icon("search", 18)}</button>
+    </div>
+
+    <div class="hero">
+      <div class="heroTop">
+        <div>
+          <div class="todayLabel" style="margin-top:0">${dailyLeft ? `${dailyLeft} rätt kvar till dagens mål` : "Dagens mål klart 🎉"}</div>
+          <div class="pillRow">
+            <button class="pill blue" id="statusRow">Lvl ${lvl} · ${icon("flame", 13)}${S.streakDays} dagar · ${icon("sparkle", 13)}${S.daily.sparks} gnistor idag</button>
+          </div>
+        </div>
+        <div class="ring">${ringSvg(S.daily.correct, CONFIG.dailyGoal)}</div>
+      </div>
+
+      <div class="weekRow">
+        ${weekDots().map(d => `<div class="weekDot ${d.active ? "active" : ""} ${d.today ? "today" : ""}">${d.label}</div>`).join("")}
+      </div>
+
+      <button class="setBtn" id="examPlanBtn" style="margin-top:12px">
+        <div class="levelDesc" style="margin-top:0">${S.examDate ? `Tentaplan: ${p.days} dagar kvar · ~${p.perDay} frågor/dag · ${p.status}` : "Tentaplan: tryck här för att sätta datum och få prognos"}</div>
+      </button>
+      <input type="date" id="examDateHome" value="${S.examDate || ""}" style="display:none">
+    </div>
+
+    <div class="ctas">
+      <button class="cta" id="startDaily">
+        <span>${icon("flame", 18)}Dagens pass<small>${dueQuestions().length} repetition · ${weakQuestions().length} fokus · ${newQuestions().length} nya</small></span>
+        <b>15</b>
+      </button>
+      ${weakQuestions().length ? `<button class="cta review" id="startWeak">
+        <span>${icon("target", 18)}Träna fokus<small>Frågor som är värda lite extra övning</small></span>
+        <b>${weakQuestions().length}</b>
+      </button>` : ""}
+      <button class="cta secondary" id="startExam">
+        <span>${icon("file", 18)}Tentamode<small>Alla frågor, inga förklaringar förrän slutet</small></span>
+        <b>›</b>
+      </button>
+      <button class="cta secondary" id="startRandom">
+        <span>${icon("dice", 18)}Slumpa 15<small>Blandat från hela kursen</small></span>
+        <b>›</b>
+      </button>
+    </div>
+
+    ${COURSE.sections.map(sec => `
+      <div class="sectionTitle">${sec.title}</div>
+      ${sec.sets.map(set => setCard(set)).join("")}
+    `).join("")}
+  `;
+
+  $("#courseTag").onclick = openCourseSheet;
+  $("#openSearch").onclick = openSearchSheet;
+  $("#statusRow").onclick = () => { view = "stats"; render(); };
+  $("#startDaily").onclick = () => startQuiz("Dagens pass", smartDailyQuestions());
+  const weakBtn = $("#startWeak");
+  if (weakBtn) weakBtn.onclick = () => startQuiz("Fokusfrågor", weakQuestions().slice(0, CONFIG.defaultQuizSize));
+  $("#startExam").onclick = () => startQuiz("Tentamode", shuffle(QUESTIONS), { examMode: true });
+  $("#startRandom").onclick = () => startQuiz("Slumpade frågor", shuffle(QUESTIONS).slice(0, CONFIG.defaultQuizSize));
+  $("#examPlanBtn").onclick = () => {
+    const inp = $("#examDateHome");
+    inp.style.display = "block";
+    inp.showPicker ? inp.showPicker() : inp.focus();
+  };
+  $("#examDateHome").onchange = e => {
+    S.examDate = e.target.value || null;
+    save();
+    toast("Tentadatum sparat");
+    render();
+  };
+  $$(".setBtn").forEach(btn => {
+    btn.onclick = () => {
+      const setId = btn.dataset.set;
+      startQuiz(setById(setId).label, shuffle(questionsForSet(setId)).slice(0, CONFIG.defaultQuizSize));
+    };
+  });
+}
+
+function setCard(set) {
+  const p = setProgress(set.id);
+  return `
+    <div class="card">
+      <button class="setBtn" data-set="${set.id}">
+        <div class="setIcon ${set.gold ? "gold" : ""}">${icon(set.icon, 20)}</div>
+        <div class="setTx">
+          <b>${set.label}</b>
+          <span>${p.cleared} av ${p.total} bemästrade · ${p.pct}%</span>
+          <div class="bar"><i style="width:${p.pct}%"></i></div>
+        </div>
+      </button>
+    </div>
+  `;
+}
+
+function emptyState(msg) {
+  return `
+    <div class="empty">
+      <div class="emptyIcon">${icon("target", 22)}</div>
+      <p>${msg}</p>
+      <button class="emptyCta">${icon("flame", 15)}Kör dagens pass</button>
+    </div>
+  `;
+}
+
+function renderStats() {
+  const cleared = QUESTIONS.filter(q => isCleared(q.id)).length;
+  const answered = Object.values(S.questions).reduce((sum, q) => sum + q.attempts, 0);
+  const correct = Object.values(S.questions).reduce((sum, q) => sum + q.correct, 0);
+  const accuracy = answered ? Math.round(correct / answered * 100) : 0;
+  const tags = statsByTag();
+
+  $("#app").innerHTML = `
+    <div class="top">
+      <div class="brand"><span class="logo">✦</span>STATISTIK</div>
+    </div>
+
+    <div class="statGrid">
+      <div class="stat"><b>${cleared}/${QUESTIONS.length}</b><span>bemästrade frågor</span></div>
+      <div class="stat"><b>${accuracy}%</b><span>träffsäkerhet totalt</span></div>
+      <div class="stat"><b>${avgCorrect(7)}</b><span>rätt/dag senaste 7</span></div>
+      <div class="stat"><b>${S.xp}</b><span>XP totalt</span></div>
+    </div>
+
+    <button class="btn ghost" id="shareStats" style="margin-top:10px">${icon("up", 16)} Dela framsteg</button>
+
+    <div class="sectionTitle">Aktivitet senaste 14 dagarna</div>
+    <div class="card">
+      <div class="heatRow">
+        ${activityData(14).map(d => {
+          const lvl = d.correct === 0 ? 0 : d.correct < 5 ? 1 : d.correct < 12 ? 2 : d.correct < 20 ? 3 : 4;
+          return `<div class="heatCell" data-level="${lvl}" title="${d.date}: ${d.correct} rätt"></div>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="sectionTitle">Områden · svagast först</div>
+    <div class="tagList">
+      ${tags.sort((a,b)=>a.mastery-b.mastery).map(x => `<button class="tag" data-tag="${x.tag}">${x.tag} · ${Math.round(x.mastery*100)}%</button>`).join("")}
+    </div>
+  `;
+
+  $$(".emptyCta").forEach(btn => btn.onclick = () => startQuiz("Dagens pass", smartDailyQuestions()));
+  $$(".tag").forEach(btn => btn.onclick = () => {
+    const tag = btn.dataset.tag;
+    startQuiz(tag, shuffle(QUESTIONS.filter(q => q.tags.includes(tag))).slice(0, CONFIG.defaultQuizSize));
+  });
+
+  $("#shareStats").onclick = async () => {
+    const weakest = tags.filter(t => t.attempts > 0).sort((a,b) => a.mastery - b.mastery).slice(0, 3);
+    const who = S.name ? `${S.name}s` : "Mina";
+    const lines = [
+      `${who} Gnista-framsteg (${COURSE.code}):`,
+      `🔥 ${S.streakDays} dagars svit · Lvl ${level()}`,
+      `📊 ${cleared}/${QUESTIONS.length} bemästrade · ${accuracy}% träffsäkerhet`,
+      weakest.length ? `💪 Övar mest på: ${weakest.map(t => t.tag).join(", ")}` : ""
+    ].filter(Boolean);
+    const text = lines.join("\n");
+
+    const copyFallback = async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Kopierat — klistra in i ett meddelande");
+      } catch (e) {
+        toast("Kunde inte dela automatiskt");
+      }
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+      } catch (e) {
+        if (e.name !== "AbortError") await copyFallback();
+      }
+    } else {
+      await copyFallback();
+    }
+  };
+}
+
+function renderSettings() {
+  $("#app").innerHTML = `
+    <div class="top">
+      <div class="brand"><span class="logo">✦</span>INSTÄLLNINGAR</div>
+    </div>
+
+    <div class="sectionTitle">Namn</div>
+    <div class="card">
+      <div class="setTx">
+        <b>${S.name || "Inget namn satt"}</b>
+        <span>Visas när du delar dina framsteg med någon.</span>
+      </div>
+      <input type="text" id="nameInput" placeholder="Ditt namn" value="${S.name || ""}" maxlength="30">
+    </div>
+
+    <div class="sectionTitle">App</div>
+    <div class="card">
+      <button class="setBtn" id="toggleMotion">
+        <div class="setIcon">${icon("sparkle", 20)}</div>
+        <div class="setTx"><b>Reducera rörelse</b><span>${S.reduceMotion ? "På" : "Av"}</span></div>
+        <div class="badge">${S.reduceMotion ? "På" : "Av"}</div>
+      </button>
+    </div>
+
+    <div class="sectionTitle">Data</div>
+    <div class="card">
+      <button class="setBtn" id="exportData">
+        <div class="setIcon">${icon("up", 20)}</div>
+        <div class="setTx"><b>Exportera framsteg</b><span>Kopiera JSON och spara någonstans.</span></div>
+      </button>
+    </div>
+    <div class="card">
+      <button class="setBtn" id="importData">
+        <div class="setIcon">${icon("down", 20)}</div>
+        <div class="setTx"><b>Importera framsteg</b><span>Klistra in tidigare export.</span></div>
+      </button>
+    </div>
+    <div class="card">
+      <button class="setBtn" id="resetData">
+        <div class="setIcon" style="background:var(--red-soft);color:var(--red)">${icon("undo", 20)}</div>
+        <div class="setTx"><b>Nollställ allt</b><span>Tar bort sparade framsteg.</span></div>
+      </button>
+    </div>
+
+    <div id="dataBox"></div>
+  `;
+
+  $("#nameInput").onchange = e => {
+    S.name = e.target.value.trim().slice(0, 30);
+    save();
+    render();
+  };
+
+  $("#toggleMotion").onclick = () => {
+    S.reduceMotion = !S.reduceMotion;
+    save();
+    render();
+  };
+  $("#exportData").onclick = () => {
+    $("#dataBox").innerHTML = `
+      <div class="sectionTitle">Export</div>
+      <textarea id="exportArea" readonly>${JSON.stringify(S)}</textarea>
+      <button class="btn" id="copyExport" style="margin-top:10px">Kopiera</button>
+    `;
+    $("#copyExport").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText($("#exportArea").value);
+        toast("Kopierat");
+      } catch(e) {
+        $("#exportArea").select();
+        toast("Markera och kopiera manuellt");
+      }
+    };
+  };
+  $("#importData").onclick = () => {
+    $("#dataBox").innerHTML = `
+      <div class="sectionTitle">Import</div>
+      <textarea id="importArea" placeholder="Klistra in JSON här"></textarea>
+      <button class="btn" id="doImport" style="margin-top:10px">Importera</button>
+    `;
+    $("#doImport").onclick = () => {
+      try {
+        const data = JSON.parse($("#importArea").value.trim());
+        S = migrate(data);
+        save();
+        toast("Importerat");
+        render();
+      } catch(e) {
+        toast("Ogiltig JSON");
+      }
+    };
+  };
+  $("#resetData").onclick = () => {
+    if (confirm("Nollställa all progress?")) {
+      S = defaultState();
+      save();
+      render();
+      toast("Nollställt");
+    }
+  };
+}
+
+function startQuiz(title, list, opts = {}) {
+  if (!list || list.length === 0) {
+    toast("Inga frågor här ännu");
+    return;
+  }
+
+  quiz = {
+    title,
+    questions: list.map(prepareQuestion),
+    idx: 0,
+    correct: 0,
+    wrong: 0,
+    examMode: Boolean(opts.examMode),
+    answers: [],
+    newSparks: 0
+  };
+
+  $("#quizSheet").classList.add("open");
+  applyFocusClass();
+  document.body.style.overflow = "hidden";
+  renderBriefing();
+}
+
+const META_TAGS = new Set(["svår"]); // difficulty markers, not concepts — never shown as a topic
+
+// A safe fact for a tag is either a hand-authored TAG_NOTES entry, or —
+// so this scales automatically as new questions/tags are added without
+// needing TAG_NOTES kept up to date — a fact borrowed from a DIFFERENT
+// question with the same tag that isn't part of the current quiz. That
+// exclusion is what guarantees it can never preview the exact answer to
+// a question the user is about to be asked in this same pass. If neither
+// is available yet (too little data for that tag), the tag is simply
+// left out of the briefing rather than risk spoiling it.
+function pickSafeFact(tag, quizIds) {
+  if (TAG_NOTES[tag]) return TAG_NOTES[tag];
+  const candidates = QUESTIONS.filter(q => (q.tags || []).includes(tag) && !quizIds.has(q.id));
+  if (!candidates.length) return null;
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  return pick.why[pick.c].replace(/^Rätt:\s*/, "");
+}
+
+function buildBriefing(questions) {
+  const quizIds = new Set(questions.map(q => q.id));
+  const byTag = {};
+  for (const q of questions) {
+    for (const tag of q.tags || []) {
+      if (META_TAGS.has(tag)) continue;
+      if (!byTag[tag]) byTag[tag] = [];
+      byTag[tag].push(q);
+    }
+  }
+  const points = Object.entries(byTag).map(([tag, qs]) => {
+    const note = pickSafeFact(tag, quizIds);
+    if (!note) return null;
+    const avgMastery = qs.reduce((sum, q) => sum + qState(q.id).mastery, 0) / qs.length;
+    return { tag, avgMastery, note };
+  }).filter(Boolean).sort((a, b) => a.avgMastery - b.avgMastery);
+
+  const cap = 8;
+  return { shown: points.slice(0, cap), more: Math.max(0, points.length - cap) };
+}
+
+function renderBriefing() {
+  const { shown, more } = buildBriefing(quiz.questions);
+  $("#qProgress").style.width = "0%";
+  $("#qCount").textContent = "Genomgång";
+
+  $("#qBody").innerHTML = `
+    <div class="qCard">
+      <div class="qTag">${quiz.title}</div>
+      <div class="qText" style="font-size:19px">Snabbgenomgång av det centrala</div>
+      <div class="explain show">
+        ${shown.map(p => `
+          <div class="explainRow ok">
+            <b>${p.tag}</b>${p.note}
+          </div>
+        `).join("")}
+        ${more ? `<div class="explainRow">+${more} till område${more === 1 ? "" : "n"} täcks av frågorna, inte med här för att hålla det kort.</div>` : ""}
+      </div>
+    </div>
+  `;
+
+  $("#qFooter").innerHTML = `<button class="btn" id="startAfterBriefing">Kör igång<span style="opacity:.7"> · ${quiz.questions.length} frågor</span></button>`;
+  $("#startAfterBriefing").onclick = renderQuestion;
+}
+
+function prepareQuestion(q) {
+  const opts = shuffle(q.a.map((text, i) => ({ text, original: i, why: q.why[i] })));
+  return {
+    ...q,
+    opts,
+    correctIndex: opts.findIndex(o => o.original === q.c)
+  };
+}
+
+function closeQuiz() {
+  $("#quizSheet").classList.remove("open");
+  document.body.style.overflow = "";
+  quiz = null;
+  render();
+}
+
+function renderQuestion() {
+  const q = quiz.questions[quiz.idx];
+  $("#qProgress").style.width = `${quiz.idx / quiz.questions.length * 100}%`;
+  $("#qCount").textContent = `${quiz.idx + 1}/${quiz.questions.length}`;
+
+  $("#qBody").innerHTML = `
+    <div class="qCard">
+      <div class="qTag">${quiz.title}</div>
+      <div class="qText">${q.q}</div>
+      <div id="opts">
+        ${q.opts.map((o, i) => `
+          <button class="opt" data-i="${i}">
+            <span class="key">${"ABCDE"[i]}</span>
+            <span>${o.text}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="explain" id="explain">
+        ${q.opts.map((o, i) => `
+          <div class="explainRow ${i === q.correctIndex ? "ok" : ""}">
+            <b>${"ABCDE"[i]}${i === q.correctIndex ? " ✓" : ""}</b>${o.why}
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  $("#qFooter").innerHTML = "";
+  $$("#opts .opt").forEach(btn => btn.onclick = () => answer(Number(btn.dataset.i)));
+}
+
+function answer(choice) {
+  const q = quiz.questions[quiz.idx];
+  const correct = choice === q.correctIndex;
+
+  quiz.answers.push({ id: q.id, correct, choice, correctIndex: q.correctIndex });
+  if (correct) quiz.correct += 1;
+  else quiz.wrong += 1;
+
+  updateQuestionState(q, correct, "unknown");
+
+  if (!quiz.examMode) {
+    $$("#opts .opt").forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === q.correctIndex) btn.classList.add("correct");
+      else if (i === choice) btn.classList.add("wrong");
+      else btn.classList.add("dim");
+    });
+    $("#explain").classList.add("show");
+
+    $("#qFooter").innerHTML = `
+      ${correct ? `
+        <div class="conf">
+          <span>Kunde du den?</span>
+          <button class="chip" data-conf="sure">Säker ✓</button>
+          <button class="chip" data-conf="guess">Gissade 🤔</button>
+        </div>
+      ` : ""}
+      <button class="btn" id="nextBtn">${quiz.idx === quiz.questions.length - 1 ? "Se resultat" : "Nästa fråga →"}</button>
+    `;
+
+    $$(".chip").forEach(ch => ch.onclick = () => {
+      $$(".chip").forEach(x => x.classList.remove("sel"));
+      ch.classList.add("sel");
+      updateQuestionConfidence(q.id, ch.dataset.conf);
+    });
+
+    $("#nextBtn").onclick = nextQuestion;
+  } else {
+    nextQuestion();
+  }
+}
+
+function updateQuestionState(q, correct, confidence) {
+  rollover();
+
+  const st = qState(q.id);
+  st.attempts += 1;
+  st.lastSeen = localDateKey();
+
+  S.daily.answered += 1;
+
+  if (correct) {
+    st.correct += 1;
+    st.streak += 1;
+    S.daily.correct += 1;
+    S.xp += 2;
+
+    const before = Math.floor((S.daily.correct - 1) / 10);
+    const after = Math.floor(S.daily.correct / 10);
+    if (after > before) {
+      S.daily.sparks += 1;
+      quiz.newSparks += 1;
+      toast("✨ Ny gnista!");
+    }
+  } else {
+    st.wrong += 1;
+    st.streak = 0;
+    S.xp += 1;
+  }
+
+  st.confidence = confidence;
+  st.mastery = calculateMastery(st, correct);
+  st.cleared = isCleared(q.id);
+  st.due = nextDue(st, correct, confidence);
+
+  S.history[S.daily.date] = {
+    ...(S.history[S.daily.date] || {}),
+    answered: S.daily.answered,
+    correct: S.daily.correct,
+    sparks: S.daily.sparks
+  };
+
+  save();
+}
+
+function updateQuestionConfidence(id, confidence) {
+  const st = qState(id);
+  st.confidence = confidence;
+  st.mastery = Math.max(0, Math.min(1, st.mastery + (confidence === "sure" ? 0.08 : -0.12)));
+  st.due = nextDue(st, true, confidence);
+  st.cleared = isCleared(id);
+  save();
+}
+
+function calculateMastery(st, correct) {
+  const accuracy = st.attempts ? st.correct / st.attempts : 0;
+  const streakBoost = Math.min(0.25, st.streak * 0.08);
+  const wrongPenalty = Math.min(0.25, st.wrong * 0.04);
+  const recent = correct ? 0.12 : -0.18;
+  return Math.max(0, Math.min(1, accuracy * 0.65 + streakBoost - wrongPenalty + recent));
+}
+
+function nextDue(st, correct, confidence) {
+  if (!correct) return addDays(localDateKey(), 1);
+  if (confidence === "guess") return addDays(localDateKey(), 1);
+  if (st.mastery < 0.45) return addDays(localDateKey(), 1);
+  if (st.mastery < 0.65) return addDays(localDateKey(), 3);
+  if (st.mastery < 0.82) return addDays(localDateKey(), 7);
+  return addDays(localDateKey(), 14);
+}
+
+function nextQuestion() {
+  if (quiz.idx >= quiz.questions.length - 1) finishQuiz();
+  else {
+    quiz.idx += 1;
+    renderQuestion();
+  }
+}
+
+function renderExamReview() {
+  if (!quiz.examMode) return "";
+  const letters = "ABCDE";
+  return `
+    <div class="sectionTitle">Genomgång</div>
+    <div class="explain show">
+      ${quiz.questions.map((q, i) => {
+        const ans = quiz.answers[i] || {};
+        const chosen = Number.isInteger(ans.choice) ? q.opts[ans.choice] : null;
+        const correctOpt = q.opts[q.correctIndex];
+        const chosenLabel = chosen ? `${letters[ans.choice]}: ${chosen.text}` : "Ej svarat";
+        const correctLabel = `${letters[q.correctIndex]}: ${correctOpt.text}`;
+        const chosenWhy = chosen && ans.choice !== q.correctIndex
+          ? `<div class="explainRow"><b>Ditt svar</b>${chosen.why}</div>`
+          : "";
+        return `
+          <div class="explainRow ${ans.correct ? "ok" : ""}">
+            <b>${i + 1}. ${ans.correct ? "Rätt" : "Fel"}</b>${q.q}<br>
+            <span>Ditt svar: ${chosenLabel}</span><br>
+            <span>Rätt svar: ${correctLabel}</span>
+          </div>
+          ${chosenWhy}
+          <div class="explainRow ok"><b>Förklaring</b>${correctOpt.why}</div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function finishQuiz() {
+  $("#qProgress").style.width = "100%";
+  $("#qCount").textContent = `${quiz.questions.length}/${quiz.questions.length}`;
+
+  const pct = Math.round(quiz.correct / quiz.questions.length * 100);
+  const emoji = pct >= 90 ? "🏆" : pct >= 70 ? "✨" : pct >= 50 ? "💪" : "📚";
+  const msg = pct >= 90 ? "Riktigt starkt" : pct >= 70 ? "Bra pass" : pct >= 50 ? "På rätt väg, träna fokusfrågorna" : "Fortsätt öva, nästa pass gör skillnad";
+
+  const weakNow = quiz.questions
+    .filter(q => qState(q.id).mastery < 0.6)
+    .flatMap(q => q.tags)
+    .reduce((acc, tag) => {
+      acc[tag] = (acc[tag] || 0) + 1;
+      return acc;
+    }, {});
+
+  const weakest = Object.entries(weakNow)
+    .sort((a,b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([tag]) => tag);
+
+  const showConfetti = pct >= 90 && !S.reduceMotion;
+  const confetti = showConfetti ? Array.from({ length: 24 }, (_, i) => {
+    const left = (Math.random() * 100).toFixed(1);
+    const delay = (Math.random() * 0.4).toFixed(2);
+    const dur = (1.1 + Math.random() * 0.6).toFixed(2);
+    const colors = ["var(--accent)", "var(--green)", "var(--blue)", "var(--gold)"];
+    const rot = Math.round(Math.random() * 360);
+    return `<i class="confetti" style="left:${left}%;background:${colors[i % colors.length]};animation-delay:${delay}s;animation-duration:${dur}s;--rot:${rot}deg"></i>`;
+  }).join("") : "";
+
+  $("#qBody").innerHTML = `
+    ${confetti ? `<div class="confettiWrap">${confetti}</div>` : ""}
+    <div class="result">
+      <div class="emoji" style="animation-delay:.05s">${emoji}</div>
+      <h2 style="animation-delay:.12s">${msg}</h2>
+      <div class="big" id="resultBig" style="animation-delay:.18s">0/${quiz.questions.length}</div>
+      <p style="animation-delay:.26s">${pct}% rätt · ${quiz.newSparks ? `+${quiz.newSparks} gnistor · ` : ""}${quiz.title}</p>
+      ${weakest.length ? `<p style="margin-top:14px;animation-delay:.34s"><b>Repetera:</b> ${weakest.join(", ")}</p>` : ""}
+    </div>
+    ${renderExamReview()}
+  `;
+  animateCount($("#resultBig"), quiz.correct, `/${quiz.questions.length}`);
+
+  const wrongIds = [...new Set(quiz.answers.filter(a => !a.correct).map(a => a.id))];
+  const wrongQuestions = wrongIds.map(id => quiz.questions.find(q => q.id === id)).filter(Boolean);
+
+  $("#qFooter").innerHTML = `
+    ${wrongQuestions.length ? `<button class="btn" id="retryWrong">Repetera dina fel (${wrongQuestions.length})</button>` : ""}
+    <button class="btn" id="again" style="${wrongQuestions.length ? "margin-top:8px" : ""}">Kör ett till pass</button>
+    <button class="btn ghost" id="done">Tillbaka</button>
+  `;
+
+  if (wrongQuestions.length) {
+    $("#retryWrong").onclick = () => startQuiz("Repetera dina fel", wrongQuestions);
+  }
+  $("#again").onclick = () => startQuiz("Dagens pass", smartDailyQuestions());
+  $("#done").onclick = closeQuiz;
+
+  S.sessions.push({
+    date: localDateKey(),
+    title: quiz.title,
+    correct: quiz.correct,
+    total: quiz.questions.length,
+    pct
+  });
+  save();
+}
+
+function renderCourseList() {
+  $("#courseList").innerHTML = COURSES.map(c => `
+    <button class="courseRow ${c.id === S.activeCourseId ? "active" : ""}" data-course="${c.id}">
+      <span>${c.code}</span>
+      <span>${c.id === S.activeCourseId ? "✓" : ""}</span>
+    </button>
+  `).join("");
+  $$(".courseRow").forEach(btn => btn.onclick = () => {
+    setActiveCourse(btn.dataset.course);
+    closeCourseSheet();
+  });
+}
+
+function openCourseSheet() {
+  renderCourseList();
+  $("#courseSheet").classList.add("open");
+}
+
+function closeCourseSheet() {
+  $("#courseSheet").classList.remove("open");
+}
+
+$("#closeCourseSheet").onclick = closeCourseSheet;
+
+function renderSearchResults(raw) {
+  const body = $("#searchResults");
+  const query = raw.trim().toLowerCase();
+
+  if (!query) {
+    body.innerHTML = `<p style="color:var(--muted);font-weight:600;text-align:center;padding:20px 4px">Skriv för att söka bland frågor, svar och taggar.</p>`;
+    return;
+  }
+
+  const matches = QUESTIONS.filter(q =>
+    q.q.toLowerCase().includes(query) ||
+    q.a.some(a => a.toLowerCase().includes(query)) ||
+    q.tags.some(t => t.toLowerCase().includes(query))
+  );
+
+  if (!matches.length) {
+    body.innerHTML = `
+      <div class="empty">
+        <div class="emptyIcon">${icon("target", 22)}</div>
+        <p>Inga frågor matchade.</p>
+      </div>
+    `;
+    return;
+  }
+
+  body.innerHTML = matches.map(q => {
+    const set = setById(q.setId);
+    const text = q.q.length > 90 ? `${q.q.slice(0, 90).trim()}…` : q.q;
+    return `
+      <button class="card searchResult" data-id="${q.id}">
+        <div class="setTx">
+          <b>${text}</b>
+          <span>${set ? set.label : q.setId}</span>
+          <div class="tagList" style="margin-top:8px">
+            ${q.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          </div>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  $$(".searchResult", body).forEach(btn => btn.onclick = () => {
+    const q = QUESTIONS.find(x => x.id === btn.dataset.id);
+    closeSearchSheet();
+    startQuiz("Sökresultat", [q]);
+  });
+}
+
+function openSearchSheet() {
+  $("#searchInput").value = "";
+  renderSearchResults("");
+  $("#searchSheet").classList.add("open");
+  requestAnimationFrame(() => $("#searchInput").focus());
+}
+
+function closeSearchSheet() {
+  $("#searchSheet").classList.remove("open");
+  $("#searchInput").value = "";
+}
+
+$("#closeSearchSheet").onclick = closeSearchSheet;
+$("#searchInput").oninput = e => renderSearchResults(e.target.value);
+
+$("#closeQuiz").onclick = closeQuiz;
+
+if (S.focusMode) $("#toggleFocus").classList.add("active");
+$("#toggleFocus").onclick = () => {
+  S.focusMode = !S.focusMode;
+  save();
+  $("#toggleFocus").classList.toggle("active", S.focusMode);
+  applyFocusClass();
+};
+
+$("#tabs").onclick = e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  view = btn.dataset.view;
+  render();
+};
+
+document.addEventListener("keydown", e => {
+  if (!quiz || !$("#quizSheet").classList.contains("open")) return;
+  if (["1","2","3","4","5"].includes(e.key)) {
+    const opt = $$("#opts .opt")[Number(e.key) - 1];
+    if (opt && !opt.disabled) opt.click();
+  }
+  if ((e.key === "Enter" || e.key === " ") && $("#nextBtn")) {
+    e.preventDefault();
+    $("#nextBtn").click();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "/") return;
+  const tag = document.activeElement.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if ($("#quizSheet").classList.contains("open")) return;
+  if ($("#courseSheet").classList.contains("open")) return;
+  if ($("#searchSheet").classList.contains("open")) return;
+  e.preventDefault();
+  openSearchSheet();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) render();
+});
+
+render();
+</script>
+</body>
+</html>
